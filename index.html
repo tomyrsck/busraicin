@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Büşra için küçük bir köşe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5efe6;
+      --paper: #fbf7f0;
+      --paper-edge: #e7dccb;
+      --ink: #46372e;
+      --muted: #8b7769;
+      --accent: #b86b52;
+      --accent-hover: #9f5943;
+      --seal: #c98c7c;
+      --heart: #d63848;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 20px 36px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Hafif kağıt gren dokusu */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.35;
+      background-image: radial-gradient(rgba(90, 68, 52, 0.14) 0.6px, transparent 0.6px);
+      background-size: 5px 5px;
+      z-index: 0;
+    }
+
+    /* Yanlardan çıkan kırmızı kalplerin katmanı */
+    .hearts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .floating-heart {
+      position: fixed;
+      bottom: -36px;
+      color: var(--heart);
+      line-height: 1;
+      user-select: none;
+      filter: drop-shadow(0 4px 10px rgba(214, 56, 72, 0.22));
+      animation: riseFromSide var(--dur, 2.2s) cubic-bezier(0.22, 0.72, 0.35, 1) forwards;
+    }
+
+    @keyframes riseFromSide {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(var(--rot-start, -12deg)) scale(0.65);
+      }
+      14% {
+        opacity: 0.96;
+      }
+      75% {
+        opacity: 0.88;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--drift-x, 45px), calc(-100vh - 90px), 0) rotate(var(--rot-end, 18deg)) scale(1.08);
+      }
+    }
+
+    .page {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 410px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 26px;
+    }
+
+    .header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.75rem, 6vw, 2.15rem);
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+    }
+
+    .flourish {
+      color: var(--seal);
+      font-size: 0.9rem;
+      line-height: 1;
+    }
+
+    /* Zarf + kağıt mektup kartı */
+    .letter-stage {
+      width: 100%;
+      position: relative;
+      padding-top: 18px;
+    }
+
+    .envelope-back {
+      position: absolute;
+      top: 0;
+      left: 6%;
+      right: 6%;
+      height: 76px;
+      background: #efe5d6;
+      border: 1px solid var(--paper-edge);
+      border-radius: 14px 14px 4px 4px;
+      box-shadow: 0 8px 20px rgba(70, 55, 46, 0.06);
+      z-index: 1;
+    }
+
+    .letter-card {
+      position: relative;
+      z-index: 2;
+      background: var(--paper);
+      border: 1px solid var(--paper-edge);
+      border-radius: 6px 6px 18px 18px;
+      padding: 48px 28px 38px;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 18px 38px rgba(70, 55, 46, 0.10),
+        0 2px 6px rgba(70, 55, 46, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+
+    /* Mum mühür */
+    .wax-seal {
+      position: absolute;
+      top: -21px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 47% 53% 49% 51% / 52% 46% 54% 48%;
+      background: radial-gradient(circle at 32% 30%, #dfa696, var(--seal) 65%, #a86c5c 100%);
+      box-shadow:
+        0 6px 14px rgba(120, 74, 62, 0.24),
+        inset 0 2px 4px rgba(255, 240, 234, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 248, 245, 0.9);
+      font-size: 1rem;
+      z-index: 4;
+    }
+
+    .letter-card.is-switching {
+      opacity: 0;
+      transform: translateY(14px) scale(0.985);
+    }
+
+    .letter-text {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.45rem, 5.2vw, 1.75rem);
+      font-weight: 500;
+      line-height: 1.58;
+      color: var(--ink);
+      max-width: 31ch;
+    }
+
+    .open-btn {
+      appearance: none;
+      border: none;
+      background: var(--accent);
+      color: #fbf7f0;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.98rem;
+      font-weight: 500;
+      padding: 15px 30px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 24px rgba(184, 107, 82, 0.28);
+      transition: background 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
+    }
+
+    .open-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(184, 107, 82, 0.34);
+    }
+
+    .open-btn:active {
+      transform: scale(0.97);
+    }
+
+    .footer-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-layer" id="heartsLayer" aria-hidden="true"></div>
+
+  <main class="page">
+    <header class="header">
+      <h1 class="title">Büşra için küçük bir köşe</h1>
+      <div class="flourish" aria-hidden="true">❦</div>
+    </header>
+
+    <section class="letter-stage" aria-live="polite">
+      <div class="envelope-back" aria-hidden="true"></div>
+      <article class="letter-card" id="letterCard">
+        <div class="wax-seal" aria-hidden="true">♡</div>
+        <p class="letter-text" id="letterText">Eksik hissettiğin anlarda bile bizim için fazlasıyla tam birisin.</p>
+      </article>
+    </section>
+
+    <button class="open-btn" id="openBtn" type="button">
+      <span aria-hidden="true">✉</span>
+      <span>Yeni bir mektup aç</span>
+    </button>
+
+    <p class="footer-note" id="footerNote">Kendini yalnız hissettiğin her an buradayız • 1 / 7</p>
+  </main>
+
+  <script>
+    const letters = [
+      "Eksik hissettiğin anlarda bile bizim için fazlasıyla tam birisin.",
+      "Şu an omuzlarını indir, çeneni gevşet ve bir nefes al.",
+      "Bugün sadece hayatta kalmış olman bile yeterli.",
+      "Şu anki ruh halin kalıcı değil, geçip gidecek, Kalıcı olan tek şey bizim senin yanındaki daimi varlığımız.",
+      "Büşra, seni o kadar çok seviyoruz ki bunu tek bir mektuba sığdıramıyoruz.",
+      "İyi ki seninle yollarımız kesişmiş, iyi ki varsın",
+      "Seni sadece iyi günlerinde değil, her halinle çok seviyoruz."
+    ];
+
+    const letterCard = document.getElementById("letterCard");
+    const letterText = document.getElementById("letterText");
+    const openBtn = document.getElementById("openBtn");
+    const footerNote = document.getElementById("footerNote");
+    const heartsLayer = document.getElementById("heartsLayer");
+
+    let currentIndex = 0;
+    let isAnimating = false;
+
+    function spawnSideHearts() {
+      const totalHearts = 16;
+
+      for (let i = 0; i < totalHearts; i++) {
+        const heart = document.createElement("span");
+        heart.className = "floating-heart";
+        heart.textContent = "♥";
+
+        const isLeft = i % 2 === 0;
+        const leftPos = isLeft
+          ? Math.random() * 14
+          : 86 + Math.random() * 12;
+
+        const size = 16 + Math.random() * 16;
+        const duration = 1.85 + Math.random() * 1.15;
+        const delay = Math.random() * 0.35;
+        const driftX = isLeft
+          ? (25 + Math.random() * 65) + "px"
+          : (-25 - Math.random() * 65) + "px";
+        const rotStart = (Math.random() * 34 - 17).toFixed(1) + "deg";
+        const rotEnd = (Math.random() * 44 - 22).toFixed(1) + "deg";
+
+        heart.style.left = leftPos.toFixed(2) + "%";
+        heart.style.fontSize = size.toFixed(0) + "px";
+        heart.style.animationDelay = delay.toFixed(2) + "s";
+        heart.style.setProperty("--dur", duration.toFixed(2) + "s");
+        heart.style.setProperty("--drift-x", driftX);
+        heart.style.setProperty("--rot-start", rotStart);
+        heart.style.setProperty("--rot-end", rotEnd);
+
+        heartsLayer.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, (duration + delay + 0.2) * 1000);
+      }
+    }
+
+    function pickNextIndex() {
+      if (letters.length <= 1) return 0;
+      let next = Math.floor(Math.random() * letters.length);
+      while (next === currentIndex) {
+        next = Math.floor(Math.random() * letters.length);
+      }
+      return next;
+    }
+
+    openBtn.addEventListener("click", () => {
+      if (isAnimating) return;
+      isAnimating = true;
+
+      spawnSideHearts();
+
+      const nextIndex = pickNextIndex();
+      letterCard.classList.add("is-switching");
+
+      setTimeout(() => {
+        currentIndex = nextIndex;
+        letterText.textContent = letters[currentIndex];
+        footerNote.textContent = `Kendini yalnız hissettiğin her an buradayız • ${currentIndex + 1} / ${letters.length}`;
+        letterCard.classList.remove("is-switching");
+        isAnimating = false;
+      }, 220);
+    });
+  </script>
+</body>
+</html>
